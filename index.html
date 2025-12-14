@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Think Big Start Small – Launching Soon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5b400; /* TBSS Yellow */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* MOTION SHAPES */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: float 15s infinite linear;
+}
+
+.shape:nth-child(1) { width: 100px; height: 100px; background: #000; top: 10%; left: 20%; animation-duration: 12s;}
+.shape:nth-child(2) { width: 80px; height: 80px; background: #fff; top: 50%; left: 70%; animation-duration: 18s;}
+.shape:nth-child(3) { width: 120px; height: 120px; background: #000; top: 70%; left: 40%; animation-duration: 20s;}
+.shape:nth-child(4) { width: 60px; height: 60px; background: #fff; top: 30%; left: 60%; animation-duration: 22s;}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg);}
+  50% { transform: translateY(-50px) rotate(180deg);}
+  100% { transform: translateY(0px) rotate(360deg);}
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #000;
+}
+
+p {
+  font-size: 0.95rem;
+  margin: 10px 0 25px;
+  color: #111;
+}
+
+/* COUNTDOWN */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.box {
+  background: #000;
+  color: #f5b400;
+  padding: 14px;
+  border-radius: 12px;
+  min-width: 70px;
+}
+
+.box span {
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: block;
+}
+
+/* EMAIL FORM */
+form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+input {
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  width: 65%;
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: none;
+  background: #000;
+  color: #f5b400;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* SOCIAL ICONS */
+.social-icons a {
+  color: #000;
+  font-size: 2rem;
+  margin: 0 12px;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+  color: #fff;
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 0.75rem;
+  color: #111;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  p { font-size: 0.9rem; }
+  .social-icons a { font-size: 1.5rem; margin: 0 8px; }
+}
+</style>
+</head>
+
+<body>
+<!-- MOTION SHAPES -->
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+
+<div class="container">
+  <h1>Great Things Take Time</h1>
+  <p>Visit our social media</p>
+
+  <div class="social-icons">
+    <a href="https://www.facebook.com/share/1BpksmvJwx/" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com/think_bigstartsmall?igsh=b2RzMGxlNTkzaDhy" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@thinkbigstartsmall?_r=1&_t=ZS-92E3jnt5AfK" target="_blank"><i class="fab fa-tiktok"></i></a>
+  </div>
+
+  <h1>Launching Soon</h1>
+  <p>Think Big. Start Small.</p>
+
+  <div class="countdown">
+    <div class="box"><span id="days">00</span>Days</div>
+    <div class="box"><span id="hours">00</span>Hours</div>
+    <div class="box"><span id="minutes">00</span>Min</div>
+    <div class="box"><span id="seconds">00</span>Sec</div>
+  </div>
+
+  <form action="https://formspree.io/f/YOUR_ID" method="POST">
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <button type="submit">Notify Me</button>
+  </form>
+
+  <div class="footer">
+    © Think Big Start Small
+  </div>
+</div>
+
+<script>
+const launchDate = new Date("2026-08-28T00:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const d = launchDate - now;
+
+  document.getElementById("days").innerText = Math.floor(d / (1000*60*60*24));
+  document.getElementById("hours").innerText = Math.floor((d / (1000*60*60)) % 24);
+  document.getElementById("minutes").innerText = Math.floor((d / (1000*60)) % 60);
+  document.getElementById("seconds").innerText = Math.floor((d / 1000) % 60);
+}, 1000);
+</script>
+</body>
+</html>
